@@ -1,0 +1,51 @@
+name: Verify modified VPN base APK
+
+on:
+  push:
+    branches:
+      - remove-ads-safe
+    paths:
+      - "VPN_lat_decoded/**"
+      - ".github/workflows/verify-modified-base.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-base:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout modified project
+        uses: actions/checkout@v4
+        with:
+          ref: remove-ads-safe
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download Apktool
+        run: |
+          curl -fL https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar -o apktool.jar
+
+      - name: Build modified base APK
+        run: |
+          java -jar apktool.jar b VPN_lat_decoded -o VPN_lat_modified_base.apk
+          test -s VPN_lat_modified_base.apk
+          echo "Built modified base APK: $(stat -c%s VPN_lat_modified_base.apk) bytes"
+          if unzip -Z1 VPN_lat_modified_base.apk | grep -q '^lib/'; then
+            echo "Native libraries are present in this APK."
+          else
+            echo "::warning::No native libraries found. This base APK still requires its ABI split and is not a standalone installable APK."
+          fi
+
+      - name: Upload modified base APK for validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: VPN-lat-modified-base-intermediate
+          path: VPN_lat_modified_base.apk
+          if-no-files-found: error
+          retention-days: 7
