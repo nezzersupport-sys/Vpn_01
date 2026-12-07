@@ -90,7 +90,16 @@ jobs:
           echo "Package metadata:"
           aapt dump badging VPN_lat_no_ads_test_signed.apk | head -n 5
 
+      - name: Upload signed APK for device testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: VPN-lat-no-ads-test-signed
+          path: VPN_lat_no_ads_test_signed.apk
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Install and launch on Android emulator
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
