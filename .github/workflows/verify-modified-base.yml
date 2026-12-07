@@ -1,4 +1,4 @@
-name: Verify modified VPN base APK
+name: Verify and sign modified VPN APK
 
 on:
   push:
@@ -24,15 +24,26 @@ jobs:
 
       - name: Inspect original APK package structure
         run: |
+          set -euo pipefail
           test -s VPN.lat.apk
           unzip -t VPN.lat.apk | tail -n 2
           echo "Original APK size: $(stat -c%s VPN.lat.apk) bytes"
-          echo "Original APK native library entries:"
-          unzip -Z1 VPN.lat.apk | grep -E '^(lib|assets)/.*\.(so|dat)$' | head -n 40 || true
+          echo "Original archive structure summary:"
+          unzip -Z1 VPN.lat.apk | awk '
+            /^classes([0-9]+)?\.dex$/ { dex++ }
+            /^lib\// { lib++ }
+            /^assets\/flutter_assets\// { flutter_assets++ }
+            /^assets\// { assets++ }
+            /^split_/ { split_files++ }
+            END {
+              printf "DEX files: %d\nNative library entries: %d\nFlutter asset entries: %d\nAll asset entries: %d\nSplit-like entries: %d\n", dex, lib, flutter_assets, assets, split_files
+            }'
+          echo "Relevant archive paths (names only):"
+          unzip -Z1 VPN.lat.apk | grep -Ei '(^lib/|flutter|\.so$|\.dat$|split|\.dex$)' | head -n 60 || true
           echo "Original APK package metadata:"
           sudo apt-get update -qq
           sudo apt-get install -y aapt
-          aapt dump badging VPN.lat.apk | head -n 12
+          aapt dump badging VPN.lat.apk | head -n 14
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -44,21 +55,32 @@ jobs:
         run: |
           curl -fL https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar -o apktool.jar
 
-      - name: Build modified base APK
+      - name: Build modified APK
         run: |
-          java -jar apktool.jar b VPN_lat_decoded -o VPN_lat_modified_base.apk
-          test -s VPN_lat_modified_base.apk
-          echo "Built modified base APK: $(stat -c%s VPN_lat_modified_base.apk) bytes"
-          if unzip -Z1 VPN_lat_modified_base.apk | grep -q '^lib/'; then
-            echo "Native libraries are present in this APK."
-          else
-            echo "::warning::No native libraries found in rebuilt decoded directory; compare with original APK before treating this as a complete standalone package."
-          fi
+          set -euo pipefail
+          java -jar apktool.jar b VPN_lat_decoded -o VPN_lat_modified_unsigned.apk
+          test -s VPN_lat_modified_unsigned.apk
+          echo "Built APK size: $(stat -c%s VPN_lat_modified_unsigned.apk) bytes"
+          echo "Rebuilt DEX count: $(unzip -Z1 VPN_lat_modified_unsigned.apk | grep -Ec '^classes([0-9]+)?\.dex$' || true)"
+          echo "Rebuilt native library entries: $(unzip -Z1 VPN_lat_modified_unsigned.apk | grep -Ec '^lib/' || true)"
 
-      - name: Upload modified base APK for validation
+      - name: Align and sign APK for installation testing
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y apksigner zipalign
+          zipalign -f -p 4 VPN_lat_modified_unsigned.apk VPN_lat_modified_aligned.apk
+          keytool -genkeypair -v -keystore vpn-test-signing.jks -storepass testpass123 -keypass testpass123 -alias vpn-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=VPN Test Build, OU=Android, O=Local Build, L=NA, S=NA, C=US"
+          apksigner sign --ks vpn-test-signing.jks --ks-key-alias vpn-test --ks-pass pass:testpass123 --key-pass pass:testpass123 --out VPN_lat_no_ads_test_signed.apk VPN_lat_modified_aligned.apk
+          apksigner verify --verbose --print-certs VPN_lat_no_ads_test_signed.apk
+          zipalign -c -p 4 VPN_lat_no_ads_test_signed.apk
+          aapt dump badging VPN_lat_no_ads_test_signed.apk | head -n 14
+          test -s VPN_lat_no_ads_test_signed.apk
+
+      - name: Upload signed APK for device testing
         uses: actions/upload-artifact@v4
         with:
-          name: VPN-lat-modified-base-intermediate
-          path: VPN_lat_modified_base.apk
+          name: VPN-lat-no-ads-test-signed
+          path: VPN_lat_no_ads_test_signed.apk
           if-no-files-found: error
           retention-days: 7
