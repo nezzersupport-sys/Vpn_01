@@ -1,0 +1,473 @@
+.class public abstract Lcom/google/android/gms/common/config/GservicesValue;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final c:Ljava/lang/Object;
+
+
+# instance fields
+.field public final a:Ljava/lang/Object;
+
+.field public b:Ljava/lang/Object;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Lcom/google/android/gms/common/config/GservicesValue;->c:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/Object;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 p1, 0x0
+
+    iput-object p1, p0, Lcom/google/android/gms/common/config/GservicesValue;->b:Ljava/lang/Object;
+
+    iput-object p2, p0, Lcom/google/android/gms/common/config/GservicesValue;->a:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public static isInitialized()Z
+    .locals 2
+
+    .line 1
+    sget-object v0, Lcom/google/android/gms/common/config/GservicesValue;->c:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    monitor-enter v0
+
+    .line 4
+    :try_start_0
+    monitor-exit v0
+
+    .line 5
+    const/4 v0, 0x0
+
+    .line 6
+    return v0
+
+    .line 7
+    :catchall_0
+    move-exception v1
+
+    .line 8
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 9
+    throw v1
+.end method
+
+.method public static value(Ljava/lang/String;Ljava/lang/Float;)Lcom/google/android/gms/common/config/GservicesValue;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/Float;",
+            ")",
+            "Lcom/google/android/gms/common/config/GservicesValue<",
+            "Ljava/lang/Float;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, LP1/a;
+
+    const/4 v1, 0x3
+
+    .line 1
+    invoke-direct {v0, p0, v1, p1}, LP1/a;-><init>(Ljava/lang/String;ILjava/lang/Object;)V
+
+    return-object v0
+.end method
+
+.method public static value(Ljava/lang/String;Ljava/lang/Integer;)Lcom/google/android/gms/common/config/GservicesValue;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/Integer;",
+            ")",
+            "Lcom/google/android/gms/common/config/GservicesValue<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, LP1/a;
+
+    const/4 v1, 0x2
+
+    .line 2
+    invoke-direct {v0, p0, v1, p1}, LP1/a;-><init>(Ljava/lang/String;ILjava/lang/Object;)V
+
+    return-object v0
+.end method
+
+.method public static value(Ljava/lang/String;Ljava/lang/Long;)Lcom/google/android/gms/common/config/GservicesValue;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/Long;",
+            ")",
+            "Lcom/google/android/gms/common/config/GservicesValue<",
+            "Ljava/lang/Long;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, LP1/a;
+
+    const/4 v1, 0x1
+
+    .line 3
+    invoke-direct {v0, p0, v1, p1}, LP1/a;-><init>(Ljava/lang/String;ILjava/lang/Object;)V
+
+    return-object v0
+.end method
+
+.method public static value(Ljava/lang/String;Ljava/lang/String;)Lcom/google/android/gms/common/config/GservicesValue;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ")",
+            "Lcom/google/android/gms/common/config/GservicesValue<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, LP1/a;
+
+    const/4 v1, 0x4
+
+    .line 4
+    invoke-direct {v0, p0, v1, p1}, LP1/a;-><init>(Ljava/lang/String;ILjava/lang/Object;)V
+
+    return-object v0
+.end method
+
+.method public static value(Ljava/lang/String;Z)Lcom/google/android/gms/common/config/GservicesValue;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Z)",
+            "Lcom/google/android/gms/common/config/GservicesValue<",
+            "Ljava/lang/Boolean;",
+            ">;"
+        }
+    .end annotation
+
+    .line 5
+    new-instance v0, LP1/a;
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    const/4 v1, 0x0
+
+    .line 6
+    invoke-direct {v0, p0, v1, p1}, LP1/a;-><init>(Ljava/lang/String;ILjava/lang/Object;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public abstract a()Ljava/lang/Object;
+.end method
+
+.method public final get()Ljava/lang/Object;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()TT;"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/google/android/gms/common/config/GservicesValue;->b:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_0
+
+    .line 4
+    .line 5
+    return-object v0
+
+    .line 6
+    :cond_0
+    invoke-static {}, Landroid/os/StrictMode;->allowThreadDiskReads()Landroid/os/StrictMode$ThreadPolicy;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object v0
+
+    .line 10
+    sget-object v1, Lcom/google/android/gms/common/config/GservicesValue;->c:Ljava/lang/Object;
+
+    .line 11
+    .line 12
+    monitor-enter v1
+
+    .line 13
+    :try_start_0
+    monitor-exit v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_3
+
+    .line 14
+    monitor-enter v1
+
+    .line 15
+    :try_start_1
+    monitor-exit v1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_2
+
+    .line 16
+    const/4 v1, 0x0
+
+    .line 17
+    :try_start_2
+    invoke-virtual {p0}, Lcom/google/android/gms/common/config/GservicesValue;->a()Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    .line 20
+    throw v1
+    :try_end_2
+    .catch Ljava/lang/SecurityException; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    .line 21
+    :catch_0
+    :try_start_3
+    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
+
+    .line 22
+    .line 23
+    .line 24
+    move-result-wide v2
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    .line 25
+    :try_start_4
+    invoke-virtual {p0}, Lcom/google/android/gms/common/config/GservicesValue;->a()Ljava/lang/Object;
+
+    .line 26
+    .line 27
+    .line 28
+    throw v1
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    .line 29
+    :catchall_0
+    move-exception v1
+
+    .line 30
+    :try_start_5
+    invoke-static {v2, v3}, Landroid/os/Binder;->restoreCallingIdentity(J)V
+
+    .line 31
+    .line 32
+    .line 33
+    throw v1
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
+
+    .line 34
+    :catchall_1
+    move-exception v1
+
+    .line 35
+    invoke-static {v0}, Landroid/os/StrictMode;->setThreadPolicy(Landroid/os/StrictMode$ThreadPolicy;)V
+
+    .line 36
+    .line 37
+    .line 38
+    throw v1
+
+    .line 39
+    :catchall_2
+    move-exception v0
+
+    .line 40
+    :try_start_6
+    monitor-exit v1
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_2
+
+    .line 41
+    throw v0
+
+    .line 42
+    :catchall_3
+    move-exception v0
+
+    .line 43
+    :try_start_7
+    monitor-exit v1
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_3
+
+    .line 44
+    throw v0
+.end method
+
+.method public final getBinderSafe()Ljava/lang/Object;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()TT;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Lcom/google/android/gms/common/config/GservicesValue;->get()Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    return-object v0
+.end method
+
+.method public override(Ljava/lang/Object;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;)V"
+        }
+    .end annotation
+
+    .line 1
+    const-string v0, "GservicesValue"
+
+    .line 2
+    .line 3
+    const-string v1, "GservicesValue.override(): test should probably call initForTests() first"
+
+    .line 4
+    .line 5
+    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 6
+    .line 7
+    .line 8
+    iput-object p1, p0, Lcom/google/android/gms/common/config/GservicesValue;->b:Ljava/lang/Object;
+
+    .line 9
+    .line 10
+    sget-object p1, Lcom/google/android/gms/common/config/GservicesValue;->c:Ljava/lang/Object;
+
+    .line 11
+    .line 12
+    monitor-enter p1
+
+    .line 13
+    :try_start_0
+    monitor-enter p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 14
+    :try_start_1
+    monitor-exit p1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    .line 15
+    :try_start_2
+    monitor-exit p1
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    .line 16
+    return-void
+
+    .line 17
+    :catchall_0
+    move-exception v0
+
+    .line 18
+    goto :goto_0
+
+    .line 19
+    :catchall_1
+    move-exception v0
+
+    .line 20
+    :try_start_3
+    monitor-exit p1
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    .line 21
+    :try_start_4
+    throw v0
+
+    .line 22
+    :goto_0
+    monitor-exit p1
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    .line 23
+    throw v0
+.end method
+
+.method public resetOverride()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/google/android/gms/common/config/GservicesValue;->b:Ljava/lang/Object;
+
+    return-void
+.end method

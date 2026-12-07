@@ -1,0 +1,32 @@
+.class public abstract Lcom/google/android/gms/internal/play_billing/zzfr;
+.super Lcom/google/android/gms/internal/play_billing/zzfu;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/google/android/gms/internal/play_billing/zzhc;
+
+
+# instance fields
+.field protected final zzb:Lcom/google/android/gms/internal/play_billing/D;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 1
+
+    .line 1
+    invoke-direct {p0}, Lcom/google/android/gms/internal/play_billing/zzfu;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    sget-object v0, Lcom/google/android/gms/internal/play_billing/D;->d:Lcom/google/android/gms/internal/play_billing/D;
+
+    .line 5
+    .line 6
+    iput-object v0, p0, Lcom/google/android/gms/internal/play_billing/zzfr;->zzb:Lcom/google/android/gms/internal/play_billing/D;
+
+    .line 7
+    .line 8
+    return-void
+.end method

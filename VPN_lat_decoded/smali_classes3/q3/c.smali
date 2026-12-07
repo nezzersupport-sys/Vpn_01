@@ -1,0 +1,6 @@
+.class public interface abstract Lq3/c;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lq3/a;
